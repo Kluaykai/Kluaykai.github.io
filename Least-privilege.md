@@ -1,6 +1,6 @@
 # Int'l Computer Security Day — Least Privilege
 
-> **ผู้จัดทำ:** [Piyongkul Tongrujiroj — ดูหน้า Profile](https://kluaykai.github.io/Profile/)
+> **ผู้จัดทำ:** [Piyongkul Tongrujiroj — ดูหน้า Profile](https://kluaykai.github.io/profile)
 
 ## 1. Keyword ที่เลือก
 - **Least privilege** (หลักการให้สิทธิ์น้อยที่สุด)

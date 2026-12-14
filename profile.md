@@ -3,7 +3,7 @@
 > **Computer Science Student | Full-Stack Developer & Software Engineer (Co-op)**
 > Focusing on Full-Stack Web Development, RESTful API Architecture, Type-Safe Applications, and Real-Time Systems.
 
-![Profile](./images/IMG_2249.jpeg)
+![Profile](./img/IMG_2249.jpeg)
 
 - **Email:** famefamethong@gmail.com
 - **GitHub:** [github.com/Kluaykai](https://github.com/Kluaykai)
