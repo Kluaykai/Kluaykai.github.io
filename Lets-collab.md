@@ -1,62 +1,63 @@
-# [ Let's Collab ] งานกลุ่ม SSH
+# [ Let's Collab ] งานกลุ่ม
 
-งานกลุ่มให้สมาชิกทุกคนสร้าง User เป็นชื่อของตัวเอง และ SSH เข้ามาอยู่ร่วมกันบนเซิร์ฟเวอร์เครื่องเดียวกันพร้อมกันจากต่างแอป/ระบบ แล้วตรวจสอบด้วยคำสั่ง `who`
+ทดลองสร้าง user ของแต่ละคนบน Linux Server แล้วให้ทุกคนในกลุ่ม SSH เข้ามาพร้อมกันจากคนละแอปและคนละอุปกรณ์
 
-## ภาพรวมระบบ
+## ข้อมูลเครื่องที่ใช้ทดสอบ
 
-| รายการ | ค่าที่ใช้ |
-| :--- | :--- |
-| เซิร์ฟเวอร์ | CentOS Linux 7 (Core) บน VirtualBox |
-| IP เซิร์ฟเวอร์ | `172.20.10.3` |
-| พอร์ต SSH | `22` |
-| เครือข่าย | Wi-Fi / Hotspot วงเดียวกัน (VirtualBox Bridged Adapter) |
-| คำสั่งเชื่อมต่อ | `ssh <user>@172.20.10.3` |
+- **Server:** CentOS 7 (รันบน VirtualBox ตั้ง Network เป็น Bridged Adapter ต่อ Hotspot วงเดียวกัน)
+- **Server IP:** `172.20.10.3` (Port `22`)
 
-## สมาชิกและช่องทางการเชื่อมต่อ
+| User | แอป / ระบบที่ใช้ | Terminal | IP ใน `who` |
+|------|------------------|----------|-------------|
+| `jakkapat` | Termius (iOS) | pts/0 | 172.20.10.1 |
+| `matnalin` | a-Shell (iPadOS) | pts/1 | 172.20.10.2 |
+| `piyongkul` | PuTTY (Windows) | pts/2 | 172.20.10.9 |
+| `nathawat` | WebSSH (iPadOS) | pts/3 | 172.20.10.4 |
 
-| User | แอป / ระบบที่ใช้ SSH | Terminal | IP ต้นทาง (`who`) |
-| :--- | :--- | :--- | :--- |
-| `jakkapat` | Termius (iOS) | `pts/0` | `172.20.10.1` |
-| `matnalin` | a-Shell (iPadOS) | `pts/1` | `172.20.10.2` |
-| `piyongkul` | PuTTY (Windows) | `pts/2` | `172.20.10.9` |
-| `nathawat` | WebSSH (iPadOS) | `pts/3` | `172.20.10.4` |
+## ขั้นตอนการทำ
 
-## วิธีที่ทำ
-
-1. **สร้าง User ตามชื่อของสมาชิกแต่ละคนและตั้งรหัสผ่านบนเซิร์ฟเวอร์:**
+1. สร้าง user ตามชื่อของแต่ละคนและตั้งรหัสผ่านด้วย `root`
    ```bash
-   useradd piyongkul && passwd piyongkul
-   useradd matnalin && passwd matnalin
-   useradd jakkapat && passwd jakkapat
-   useradd nathawat && passwd nathawat
+   useradd piyongkul
+   passwd piyongkul
+
+   useradd matnalin
+   passwd matnalin
+
+   useradd jakkapat
+   passwd jakkapat
+
+   useradd nathawat
+   passwd nathawat
    ```
-2. **ตั้งค่า SSH Server ให้แสดงหมายเลข IP ต้นทางจริงใน `who`:**
-   ตั้งค่า `UseDNS no` ใน `/etc/ssh/sshd_config` แล้วรีสตาร์ทบริการ SSH
+
+2. แก้ไฟล์ `/etc/ssh/sshd_config` เปิด `UseDNS no` แล้วรีสตาร์ท `sshd` เพื่อให้ตอนเช็ค `who` เครื่องที่ปล่อย Hotspot แสดงเป็นเลข IP จริงแทนคำว่า `gateway`
    ```bash
-   sed -i 's/^#*UseDNS.*/UseDNS no/' /etc/ssh/sshd_config
+   vi /etc/ssh/sshd_config
+   # แก้เป็น UseDNS no
    systemctl restart sshd
    ```
-3. **เชื่อมต่อพร้อมกันจากต่างแอป / ระบบ:**
-   สมาชิกแต่ละคนเชื่อมต่อ `ssh <user>@172.20.10.3` จากแอปและอุปกรณ์ของตนเองพร้อมกัน แล้วตรวจสอบด้วยคำสั่ง `whoami` และ `who`
 
-## หลักฐานการใช้งาน
+3. ให้ทุกคน SSH เข้ามาที่ `172.20.10.3` พร้อมกัน แล้วพิมพ์ `whoami` กับ `who` เช็คผู้ใช้งานที่ออนไลน์อยู่
 
-### 1. การสร้าง User ของสมาชิกทั้ง 4 คนบนเซิร์ฟเวอร์
-![การสร้าง User บนเซิร์ฟเวอร์](img/ssh-collab-useradd.png)
+## รูปผลการทดลอง
 
-### 2. ผลลัพธ์ `hostname -I` และ `who` บนเซิร์ฟเวอร์ (`172.20.10.3`)
-![ผลลัพธ์ who บนเซิร์ฟเวอร์](img/ssh-collab-who.png)
+### การสร้าง User บนเครื่อง Server
+![](img/ssh-collab-useradd.png)
 
-### 3. มุมมองจากฝั่งผู้ใช้งานแต่ละคน
+### เช็ค IP เครื่องและรัน `who` บน Server
+![](img/ssh-collab-who.png)
 
-#### `piyongkul` — PuTTY (Windows)
-![piyongkul PuTTY Windows](img/ssh-collab-piyongkul.png)
+### หน้าจอฝั่งผู้ใช้งานแต่ละคน
 
-#### `matnalin` — a-Shell (iPadOS)
-![matnalin a-Shell iPadOS](img/ssh-collab-matnalin.jpg)
+**1. piyongkul - PuTTY (Windows)**
+![](img/ssh-collab-piyongkul.png)
 
-#### `jakkapat` — Termius (iOS)
-![jakkapat Termius iOS](img/ssh-collab-jakkapat.jpg)
+**2. matnalin - a-Shell (iPadOS)**
+![](img/ssh-collab-matnalin.jpg)
 
-#### `nathawat` — WebSSH (iPadOS)
-![nathawat WebSSH iPadOS](img/ssh-collab-nathawat.jpg)
+**3. jakkapat - Termius (iOS)**
+![](img/ssh-collab-jakkapat.jpg)
+
+**4. nathawat - WebSSH (iPadOS)**
+![](img/ssh-collab-nathawat.jpg)
