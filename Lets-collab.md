@@ -62,7 +62,7 @@
 **4. nathawat - WebSSH (iPadOS)**
 ![](img/ssh-collab-nathawat.jpg)
 
-## สมาชิกในกลุ่ม
+## สมาชิกกลุ่ม ซอลคลองหลวง
 
 - Jakkapat Srimek 6730200031 (`jakkapat`)
 - Matnalin Chotwattanasakul 6730200685 (`matnalin`)
