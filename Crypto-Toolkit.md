@@ -2,7 +2,7 @@
 
 > A lightweight command-line learning project written in Python (`pycryptodome`) to demonstrate core cryptographic primitives: **Symmetric Encryption**, **AEAD**, **Asymmetric Encryption**, and **One-Way Hashing**.
 
-[← Back to Profile](./profile.md)
+[← Back to Profile](./profile.md) &nbsp;|&nbsp; **[Try Live Interactive Demo →](https://kluaykai.github.io/crypto-demo.html)**
 
 ---
 

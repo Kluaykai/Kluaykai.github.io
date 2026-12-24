@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Cryptography Playground | Piyongkul Tongrujiroj</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --ok: #22c55e;
+      --err: #ef4444;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px 48px;
+    }
+    .container { max-width: 820px; margin: 0 auto; }
+    .nav { font-size: 0.9rem; margin-bottom: 14px; display: flex; gap: 16px; flex-wrap: wrap; }
+    .nav a { color: var(--accent); text-decoration: none; }
+    .nav a:hover { text-decoration: underline; }
+    header { margin-bottom: 20px; }
+    h1 { font-size: 1.75rem; color: #f8fafc; margin-bottom: 6px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; }
+    .badge {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 999px;
+      padding: 3px 10px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    label { display: block; font-size: 0.85rem; color: #cbd5e1; margin-bottom: 6px; font-weight: 600; }
+    select, input[type="text"], input[type="password"], textarea {
+      width: 100%;
+      background: #0b1220;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      outline: none;
+    }
+    select:focus, input:focus, textarea:focus { border-color: var(--accent); }
+    textarea { resize: vertical; min-height: 82px; }
+    .row { margin-bottom: 14px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: opacity 0.15s, transform 0.05s;
+    }
+    button:active { transform: translateY(1px); }
+    button:hover { opacity: 0.92; }
+    .btn-primary { background: var(--accent-dark); color: #fff; }
+    .btn-secondary { background: #334155; color: #f8fafc; }
+    .btn-warn { background: #b45309; color: #fff; }
+    .status {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      display: none;
+    }
+    .status.ok { display: block; background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.4); color: #86efac; }
+    .status.err { display: block; background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5; }
+    .status.info { display: block; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); color: #bae6fd; }
+    .hint { font-size: 0.82rem; color: var(--muted); margin-top: 6px; }
+    .hidden { display: none; }
+    footer { text-align: center; font-size: 0.82rem; color: var(--muted); margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav">
+      <a href="./Crypto-Toolkit.html">← Crypto Toolkit Docs</a>
+      <a href="./profile.html">Portfolio Profile</a>
+      <a href="https://github.com/Kluaykai" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+
+    <header>
+      <h1>Interactive Cryptography Playground</h1>
+      <p class="subtitle">Try real encryption, decryption, integrity tampering tests, RSA keypairs, and SHA-256 hashing directly in your browser.</p>
+      <span class="badge">100% Client-Side • Web Crypto API • No data leaves your browser</span>
+    </header>
+
+    <div class="card">
+      <div class="row">
+        <label for="algo">Algorithm</label>
+        <select id="algo">
+          <option value="aes-gcm">AES-256-GCM (AEAD — Encryption + Integrity Tag)</option>
+          <option value="aes-cbc">AES-256-CBC (Symmetric Block Cipher + Random IV)</option>
+          <option value="rsa-oaep">RSA-2048 OAEP (Asymmetric — Public/Private Keys)</option>
+          <option value="sha256">SHA-256 (One-Way Hash — Irreversible)</option>
+        </select>
+        <p class="hint" id="algoHint"></p>
+      </div>
+
+      <!-- Symmetric Secret Key -->
+      <div class="row" id="symKeyBox">
+        <label for="secretKey">Secret Key / Passphrase</label>
+        <input id="secretKey" type="text" value="MyDemoPassphrase123!" placeholder="Enter passphrase..." />
+      </div>
+
+      <!-- RSA Keypair -->
+      <div class="row hidden" id="rsaKeyBox">
+        <div class="btns" style="margin-bottom: 10px;">
+          <button type="button" class="btn-secondary" id="genRsaBtn">Generate RSA-2048 Keypair</button>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label for="rsaPub">Public Key (for Encrypt)</label>
+            <textarea id="rsaPub" placeholder="Click Generate RSA-2048 Keypair..."></textarea>
+          </div>
+          <div>
+            <label for="rsaPriv">Private Key (for Decrypt)</label>
+            <textarea id="rsaPriv" placeholder="Click Generate RSA-2048 Keypair..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Plaintext -->
+      <div class="row">
+        <label for="plaintext">Plaintext Input</label>
+        <textarea id="plaintext" placeholder="Type a message to encrypt or hash...">Hello SOC Team! This is a cryptography demo.</textarea>
+      </div>
+
+      <div class="btns">
+        <button type="button" class="btn-primary" id="encryptBtn">Encrypt / Hash</button>
+        <button type="button" class="btn-secondary" id="decryptBtn">Decrypt → Plaintext</button>
+        <button type="button" class="btn-warn" id="tamperBtn">Tamper 1 Byte (Test Integrity)</button>
+        <button type="button" class="btn-secondary" id="copyBtn">Copy Output</button>
+      </div>
+
+      <div class="row" style="margin-top: 16px; margin-bottom: 0;">
+        <label for="output" id="outputLabel">Output (Base64)</label>
+        <textarea id="output" placeholder="Encrypted Base64 or hash output appears here..."></textarea>
+      </div>
+
+      <div class="row hidden" id="hashB64Row" style="margin-top: 12px; margin-bottom: 0;">
+        <label for="hashB64">SHA-256 Digest (Base64)</label>
+        <input id="hashB64" type="text" readonly />
+      </div>
+
+      <div id="status" class="status"></div>
+    </div>
+
+    <div class="card" style="font-size: 0.88rem; color: #cbd5e1;">
+      <strong>How to test AEAD integrity (SOC / Security+ concept):</strong>
+      <ol style="padding-left: 18px; margin-top: 6px; color: var(--muted);">
+        <li>Keep <strong>AES-256-GCM</strong> selected and click <strong>Encrypt / Hash</strong>.</li>
+        <li>Click <strong>Decrypt → Plaintext</strong> — it restores the exact message.</li>
+        <li>Now click <strong>Tamper 1 Byte</strong> (simulating modified ciphertext in transit), then click <strong>Decrypt → Plaintext</strong> again — decryption fails immediately because the authentication tag does not match.</li>
+      </ol>
+      <p class="hint" style="margin-top: 8px;">Note: Legacy <code>3DES-CBC</code> and <code>ChaCha20-Poly1305</code> are implemented in the Python CLI version (<code>hour_of-code</code>), as Web Crypto API natively standardizes AES-GCM, AES-CBC, RSA-OAEP, and SHA-256.</p>
+    </div>
+
+    <footer>Built with native browser Web Crypto API • By Piyongkul Tongrujiroj (Kluaykai)</footer>
+  </div>
+
+  <script>
+    const enc = new TextEncoder();
+    const dec = new TextDecoder();
+
+    const $ = (id) => document.getElementById(id);
+    const algoHints = {
+      "aes-gcm": "Uses SHA-256 key derivation + random 12-byte nonce + 128-bit auth tag. Detects tampering.",
+      "aes-cbc": "Uses SHA-256 key derivation + random 16-byte IV. Protects confidentiality only (no auth tag).",
+      "rsa-oaep": "Generates a local RSA-2048 keypair (OAEP + SHA-256). Max message size ~190 bytes.",
+      "sha256": "Produces a fixed 256-bit digest. One-way only — cannot be decrypted back to plaintext."
+    };
+
+    function setStatus(msg, type = "info") {
+      const el = $("status");
+      el.className = "status " + type;
+      el.textContent = msg;
+    }
+
+    function bufToB64(buf) {
+      const bytes = new Uint8Array(buf);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    function b64ToBuf(b64) {
+      const clean = b64.replace(/\s+/g, "");
+      const bin = atob(clean);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes.buffer;
+    }
+
+    function bufToHex(buf) {
+      return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function concatBytes(a, b) {
+      const out = new Uint8Array(a.length + b.length);
+      out.set(a, 0);
+      out.set(b, a.length);
+      return out;
+    }
+
+    function toPem(buf, label) {
+      const b64 = bufToB64(buf).match(/.{1,64}/g).join("\n");
+      return `-----BEGIN ${label}-----\n${b64}\n-----END ${label}-----`;
+    }
+
+    function pemToBuf(pem) {
+      const body = pem.replace(/-----[^-]+-----/g, "").replace(/\s+/g, "");
+      return b64ToBuf(body);
+    }
+
+    async function deriveAesKey(passphrase, mode) {
+      const hash = await crypto.subtle.digest("SHA-256", enc.encode(passphrase));
+      return crypto.subtle.importKey("raw", hash, { name: mode }, false, ["encrypt", "decrypt"]);
+    }
+
+    function syncUI() {
+      const algo = $("algo").value;
+      $("algoHint").textContent = algoHints[algo];
+      $("symKeyBox").classList.toggle("hidden", !(algo === "aes-gcm" || algo === "aes-cbc"));
+      $("rsaKeyBox").classList.toggle("hidden", algo !== "rsa-oaep");
+      $("decryptBtn").classList.toggle("hidden", algo === "sha256");
+      $("tamperBtn").classList.toggle("hidden", algo === "sha256");
+      $("hashB64Row").classList.toggle("hidden", algo !== "sha256");
+      $("outputLabel").textContent = algo === "sha256" ? "SHA-256 Digest (Hex)" : "Ciphertext Output (Base64)";
+      $("encryptBtn").textContent = algo === "sha256" ? "Generate SHA-256 Hash" : "Encrypt";
+      $("status").className = "status";
+    }
+
+    $("algo").addEventListener("change", syncUI);
+    syncUI();
+
+    $("genRsaBtn").addEventListener("click", async () => {
+      try {
+        setStatus("Generating RSA-2048 keypair in browser...", "info");
+        const pair = await crypto.subtle.generateKey(
+          { name: "RSA-OAEP", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" },
+          true,
+          ["encrypt", "decrypt"]
+        );
+        const pub = await crypto.subtle.exportKey("spki", pair.publicKey);
+        const priv = await crypto.subtle.exportKey("pkcs8", pair.privateKey);
+        $("rsaPub").value = toPem(pub, "PUBLIC KEY");
+        $("rsaPriv").value = toPem(priv, "PRIVATE KEY");
+        setStatus("RSA-2048 keypair generated locally. Nothing left your browser.", "ok");
+      } catch (err) {
+        setStatus("Key generation failed: " + err.message, "err");
+      }
+    });
+
+    $("encryptBtn").addEventListener("click", async () => {
+      try {
+        const algo = $("algo").value;
+        const text = $("plaintext").value;
+        if (!text) return setStatus("Please enter plaintext first.", "err");
+
+        if (algo === "sha256") {
+          const digest = await crypto.subtle.digest("SHA-256", enc.encode(text));
+          $("output").value = bufToHex(digest);
+          $("hashB64").value = bufToB64(digest);
+          return setStatus("SHA-256 hash generated (one-way, cannot be decrypted).", "ok");
+        }
+
+        if (algo === "aes-gcm") {
+          const keyStr = $("secretKey").value;
+          if (!keyStr) return setStatus("Please enter a secret key.", "err");
+          const key = await deriveAesKey(keyStr, "AES-GCM");
+          const nonce = crypto.getRandomValues(new Uint8Array(12));
+          const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv: nonce }, key, enc.encode(text)));
+          $("output").value = bufToB64(concatBytes(nonce, ct));
+          return setStatus("Encrypted with AES-256-GCM (random 12-byte nonce + 128-bit auth tag).", "ok");
+        }
+
+        if (algo === "aes-cbc") {
+          const keyStr = $("secretKey").value;
+          if (!keyStr) return setStatus("Please enter a secret key.", "err");
+          const key = await deriveAesKey(keyStr, "AES-CBC");
+          const iv = crypto.getRandomValues(new Uint8Array(16));
+          const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-CBC", iv }, key, enc.encode(text)));
+          $("output").value = bufToB64(concatBytes(iv, ct));
+          return setStatus("Encrypted with AES-256-CBC (random 16-byte IV attached).", "ok");
+        }
+
+        if (algo === "rsa-oaep") {
+          const pubPem = $("rsaPub").value.trim();
+          if (!pubPem) return setStatus("Click 'Generate RSA-2048 Keypair' or paste a Public Key first.", "err");
+          const pubKey = await crypto.subtle.importKey("spki", pemToBuf(pubPem), { name: "RSA-OAEP", hash: "SHA-256" }, false, ["encrypt"]);
+          const ct = await crypto.subtle.encrypt({ name: "RSA-OAEP" }, pubKey, enc.encode(text));
+          $("output").value = bufToB64(ct);
+          return setStatus("Encrypted with RSA-2048 Public Key (OAEP-SHA256).", "ok");
+        }
+      } catch (err) {
+        setStatus("Encrypt failed: " + err.message, "err");
+      }
+    });
+
+    $("decryptBtn").addEventListener("click", async () => {
+      try {
+        const algo = $("algo").value;
+        const b64 = $("output").value.trim();
+        if (!b64) return setStatus("No ciphertext in Output box to decrypt.", "err");
+        const bytes = new Uint8Array(b64ToBuf(b64));
+
+        if (algo === "aes-gcm") {
+          if (bytes.length < 28) throw new Error("Ciphertext too short.");
+          const key = await deriveAesKey($("secretKey").value, "AES-GCM");
+          const nonce = bytes.slice(0, 12);
+          const ct = bytes.slice(12);
+          const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: nonce }, key, ct);
+          $("plaintext").value = dec.decode(pt);
+          return setStatus("Decrypted & integrity tag verified successfully!", "ok");
+        }
+
+        if (algo === "aes-cbc") {
+          if (bytes.length < 32) throw new Error("Ciphertext too short.");
+          const key = await deriveAesKey($("secretKey").value, "AES-CBC");
+          const iv = bytes.slice(0, 16);
+          const ct = bytes.slice(16);
+          const pt = await crypto.subtle.decrypt({ name: "AES-CBC", iv }, key, ct);
+          $("plaintext").value = dec.decode(pt);
+          return setStatus("Decrypted with AES-256-CBC (note: CBC does not verify integrity).", "ok");
+        }
+
+        if (algo === "rsa-oaep") {
+          const privPem = $("rsaPriv").value.trim();
+          if (!privPem) return setStatus("Paste or generate an RSA Private Key first.", "err");
+          const privKey = await crypto.subtle.importKey("pkcs8", pemToBuf(privPem), { name: "RSA-OAEP", hash: "SHA-256" }, false, ["decrypt"]);
+          const pt = await crypto.subtle.decrypt({ name: "RSA-OAEP" }, privKey, bytes);
+          $("plaintext").value = dec.decode(pt);
+          return setStatus("Decrypted with RSA-2048 Private Key!", "ok");
+        }
+      } catch (err) {
+        setStatus("Decryption failed! Wrong key, wrong algorithm, or ciphertext was tampered with.", "err");
+      }
+    });
+
+    $("tamperBtn").addEventListener("click", () => {
+      const b64 = $("output").value.trim();
+      if (!b64) return setStatus("Encrypt something first before tampering.", "err");
+      try {
+        const bytes = new Uint8Array(b64ToBuf(b64));
+        if (bytes.length === 0) return;
+        const idx = bytes.length - 1;
+        bytes[idx] ^= 0x01; // Flip 1 bit in the last byte
+        $("output").value = bufToB64(bytes);
+        setStatus("Flipped 1 bit in the last byte of ciphertext! Now click 'Decrypt → Plaintext' to see what happens.", "info");
+      } catch (err) {
+        setStatus("Invalid Base64 in Output box.", "err");
+      }
+    });
+
+    $("copyBtn").addEventListener("click", async () => {
+      const val = $("output").value;
+      if (!val) return;
+      await navigator.clipboard.writeText(val);
+      setStatus("Output copied to clipboard.", "ok");
+    });
+  </script>
+</body>
+</html>
