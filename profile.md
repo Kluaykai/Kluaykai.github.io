@@ -30,7 +30,6 @@
 ## Security Labs & Coursework
 
 - **[Integrity Checking in Linux](https://kluaykai.github.io/Integrity-checking)** — Verifying file integrity and detecting tampering using SHA-256 hashing (`sha256sum`)
-- **[Python Cryptography Toolkit (CLI)](https://kluaykai.github.io/Crypto-Toolkit)** ([Live Demo](https://kluaykai.github.io/crypto-demo.html)) — Demonstrating AES-256-CBC/GCM, ChaCha20-Poly1305, 3DES, RSA-2048, and SHA-256 in Python (`pycryptodome`) + browser Web Crypto API
 - **[Least Privilege (Int'l Computer Security Day)](https://kluaykai.github.io/Least-privilege)** — Analysis of least privilege principles based on CISSP Glossary and NIST CSRC
 - **[Steganography](https://kluaykai.github.io/Steg)** — Concealing information within digital image media
 
