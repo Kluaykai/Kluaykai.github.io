@@ -10,3 +10,4 @@
 * **Let's Collab (SSH Group Work):** [https://kluaykai.github.io/Lets-collab](https://kluaykai.github.io/Lets-collab)
 * **Security Controls in Daily Life (CCTV):** [https://kluaykai.github.io/CCTV](https://kluaykai.github.io/CCTV)
 * **Security Controls in Daily Life (Antivirus):** [https://kluaykai.github.io/Antivirus](https://kluaykai.github.io/Antivirus)
+* **Python Cryptography Toolkit (CLI):** [https://kluaykai.github.io/Crypto-Toolkit](https://kluaykai.github.io/Crypto-Toolkit)
