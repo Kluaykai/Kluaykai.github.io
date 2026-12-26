@@ -41,7 +41,7 @@
 
 ## สมาชิกกลุ่ม ซอลคลองหลวง
 
-- [Jakkapat Srimek 6730200031 (`jakkapat`)](https://jakkapat1513123.github.io)
-- [Matnalin Chotwattanasakul 6730200685 (`matnalin`)](https://matnalinc-dotcom.github.io)
+- [Jakkapat Srimek 6730200031 (`jakkapat`)](https://jakkapat1513123.github.io/Antivirus)
+- [Matnalin Chotwattanasakul 6730200685 (`matnalin`)](https://matnalinc-dotcom.github.io/Antivirus)
 - [Piyongkul Tongrujiroj 6730200618 (`piyongkul`)](https://kluaykai.github.io/Antivirus)
-- [Nathawat Thalanggan 6730200138 (`nathawat`)](https://nathawat138.github.io)
+- [Nathawat Thalanggan 6730200138 (`nathawat`)](https://nathawat138.github.io/Antivirus)

@@ -41,7 +41,7 @@
 
 ## สมาชิกกลุ่ม ซอลคลองหลวง
 
-- [Jakkapat Srimek 6730200031 (`jakkapat`)](https://jakkapat1513123.github.io)
-- [Matnalin Chotwattanasakul 6730200685 (`matnalin`)](https://matnalinc-dotcom.github.io)
+- [Jakkapat Srimek 6730200031 (`jakkapat`)](https://jakkapat1513123.github.io/CCTV)
+- [Matnalin Chotwattanasakul 6730200685 (`matnalin`)](https://matnalinc-dotcom.github.io/CCTV)
 - [Piyongkul Tongrujiroj 6730200618 (`piyongkul`)](https://kluaykai.github.io/CCTV)
-- [Nathawat Thalanggan 6730200138 (`nathawat`)](https://nathawat138.github.io)
+- [Nathawat Thalanggan 6730200138 (`nathawat`)](https://nathawat138.github.io/CCTV)
